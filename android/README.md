@@ -7,4 +7,6 @@ GitHub Actions builds `CanvasEditor-mobile.apk` on every push to the `android` b
 
 Touch: tap = click, hold = right click, two fingers = scroll, pinch = zoom.
 
-Not working yet: opening and saving files through Android, the on-screen keyboard, video export, the tempo finder.
+Files are opened and saved with Android's file picker.
+
+Not working yet: the on-screen keyboard, video export, the tempo finder.

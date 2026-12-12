@@ -15,8 +15,10 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <thread>
 
 #include "Application.h"
+#include "IO.h"
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_glfw.h"
 
@@ -205,6 +207,8 @@ namespace
 		surface = EGL_NO_SURFACE;
 	}
 
+	void flushFiles();
+
 	void onCommand(android_app*, int32_t command)
 	{
 		switch (command)
@@ -225,7 +229,10 @@ namespace
 		case APP_CMD_STOP:
 			// Android may end a background app without warning: keep the settings
 			if (editorRunning)
+			{
 				app.writeSettings();
+				flushFiles();
+			}
 			break;
 		case APP_CMD_GAINED_FOCUS:
 			focused = true;
@@ -265,6 +272,94 @@ namespace
 		}
 		signal(signalNumber, SIG_DFL);
 		raise(signalNumber);
+	}
+}
+
+namespace
+{
+	// ---- talking to EditorActivity (Java) -----------------------------------------------------
+	// text crosses as UTF-8 bytes: JNI strings use a different encoding for emoji and the like
+
+	JNIEnv* java()
+	{
+		JNIEnv* env = nullptr;
+		android->activity->vm->AttachCurrentThread(&env, nullptr);
+		return env;
+	}
+
+	jbyteArray toBytes(JNIEnv* env, const std::string& text)
+	{
+		jbyteArray bytes = env->NewByteArray(static_cast<jsize>(text.size()));
+		env->SetByteArrayRegion(bytes, 0, static_cast<jsize>(text.size()), reinterpret_cast<const jbyte*>(text.data()));
+		return bytes;
+	}
+
+	jmethodID method(JNIEnv* env, const char* name, const char* signature)
+	{
+		jclass type = env->GetObjectClass(android->activity->clazz);
+		jmethodID id = env->GetMethodID(type, name, signature);
+		env->DeleteLocalRef(type);
+		return id;
+	}
+
+	// waits for the answer to a pop-up or the file picker, still handling Android's messages
+	std::thread::id mainThread;
+
+	std::string waitForAnswer()
+	{
+		JNIEnv* env = java();
+		const jmethodID take = method(env, "takeAnswer", "()[B");
+		std::string answer;
+		touch = Touch::None;
+		while (!android->destroyRequested)
+		{
+			pump(50);
+			jbyteArray bytes = static_cast<jbyteArray>(env->CallObjectMethod(android->activity->clazz, take));
+			if (!bytes)
+				continue;
+			answer.resize(static_cast<size_t>(env->GetArrayLength(bytes)));
+			env->GetByteArrayRegion(bytes, 0, static_cast<jsize>(answer.size()), reinterpret_cast<jbyte*>(answer.data()));
+			env->DeleteLocalRef(bytes);
+			break;
+		}
+		// the screen may have been taken away meanwhile: drawing and loading need it back
+		while (!android->destroyRequested && (!resumed || surface == EGL_NO_SURFACE))
+			pump(-1);
+		if (ImGui::GetCurrentContext())
+			ImGui::GetIO().AddMouseButtonEvent(0, false);
+		return answer;
+	}
+
+	int showMessage(const std::string& title, const std::string& message, int buttons)
+	{
+		if (std::this_thread::get_id() != mainThread)
+			return -1;	// only the drawing thread can wait for an answer
+		JNIEnv* env = java();
+		jbyteArray t = toBytes(env, title), m = toBytes(env, message);
+		env->CallVoidMethod(android->activity->clazz, method(env, "showMessage", "([B[BI)V"), t, m, buttons);
+		env->DeleteLocalRef(t);
+		env->DeleteLocalRef(m);
+		const std::string answer = waitForAnswer();
+		return answer.empty() ? -1 : answer[0] - '0';
+	}
+
+	std::string pickFile(bool save, const std::string& name, const std::string& extension)
+	{
+		if (std::this_thread::get_id() != mainThread)
+			return {};
+		JNIEnv* env = java();
+		jbyteArray n = toBytes(env, name), e = toBytes(env, extension);
+		env->CallVoidMethod(android->activity->clazz, method(env, "pickFile", "(Z[B[B)V"), static_cast<jboolean>(save), n, e);
+		env->DeleteLocalRef(n);
+		env->DeleteLocalRef(e);
+		return waitForAnswer();
+	}
+
+	// copies anything saved in the last moments back to the person's files
+	void flushFiles()
+	{
+		JNIEnv* env = java();
+		env->CallVoidMethod(android->activity->clazz, method(env, "flushFiles", "()V"));
 	}
 }
 
@@ -471,9 +566,14 @@ void android_main(android_app* state)
 
 	std::string program = filesDir + "/CanvasEditor";
 	char* argv[] = { program.data(), nullptr };
+	mainThread = std::this_thread::get_id();
+	IO::androidMessage = showMessage;
+	IO::androidPickFile = pickFile;
 	editorRunning = true;
 	canvas_main(1, argv);
 	editorRunning = false;
+	flushFiles();
+	state->activity->vm->DetachCurrentThread();
 
 	std::fflush(nullptr);
 	ANativeActivity_finish(state->activity);

@@ -348,6 +348,15 @@ namespace IO
 
 		filterIndex = ofn.nFilterIndex - 1;
 		return FileDialogResult::OK;
+#elif defined(__ANDROID__)
+		if (selectType == DialogSelectType::Folder || !androidPickFile)
+			return FileDialogResult::Cancel;
+		const bool save = type == DialogType::Save;
+		std::string extension = defaultExtension;
+		if (!extension.empty() && extension[0] == '.')
+			extension.erase(0, 1);
+		outputFilename = androidPickFile(save, save ? File::getFilename(inputFilename) : std::string{}, save ? extension : std::string{});
+		return outputFilename.empty() ? FileDialogResult::Cancel : FileDialogResult::OK;
 #elif defined(__APPLE__)
 		@autoreleasepool
 		{
