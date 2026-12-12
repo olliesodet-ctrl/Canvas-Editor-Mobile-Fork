@@ -10,6 +10,8 @@ set(CANVAS_BUILD_APP OFF CACHE BOOL "" FORCE)
 set(CANVAS_BUILD_CLI OFF CACHE BOOL "" FORCE)
 set(CANVAS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 # ours first, so <glad/glad.h> and <GLFW/glfw3.h> are the Android stand-ins everywhere
+# the NDK makes this warning an error; the editor's ImGui::Text(variable) calls are how upstream builds
+add_compile_options(-Wno-format-security)
 include_directories(BEFORE "${CMAKE_CURRENT_SOURCE_DIR}/compat")
 add_subdirectory("${ROOT}" canvas)
 
