@@ -1,0 +1,72 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The editor's res/ and licences go into the APK. The tempo finder's model and runtime (~96 MB) are left out.
+def bundled = layout.buildDirectory.dir('canvasAssets')
+
+tasks.register('copyCanvasAssets', Sync) {
+    from('../../MikuMikuWorld/res') {
+        into 'res'
+        exclude 'models/**', 'ort/**'
+    }
+    from('../../Licenses') { into 'Licenses' }
+    from('../../LICENSE')
+    into bundled
+    // the app unpacks exactly the files in this list on first start
+    doLast {
+        def root = bundled.get().asFile
+        def names = []
+        root.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            def rel = root.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            if (rel != 'files.txt') names << rel
+        }
+        new File(root, 'files.txt').setText(names.sort().join('\n') + '\n', 'UTF-8')
+    }
+}
+
+android {
+    namespace 'io.github.canvaseditor.mobile'
+    compileSdk 34
+    ndkVersion '27.2.12479018'
+
+    defaultConfig {
+        applicationId 'io.github.canvaseditor.mobile'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "1.3.0-mobile.${System.getenv('GITHUB_RUN_NUMBER') ?: 'dev'}"
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+        externalNativeBuild {
+            cmake { arguments '-DANDROID_STL=c++_static' }
+        }
+    }
+
+    // a fixed test key (not a secret), so a new build installs over the old one and keeps your charts
+    signingConfigs {
+        test {
+            storeFile file('../test.keystore')
+            storePassword 'canvas-test'
+            keyAlias 'canvas'
+            keyPassword 'canvas-test'
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.test
+            minifyEnabled false
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    sourceSets { main { assets.srcDirs = [bundled] } }
+    lint { checkReleaseBuilds false }
+}
+
+tasks.named('preBuild') { dependsOn 'copyCanvasAssets' }

@@ -68,6 +68,22 @@ namespace IO
 		case IDOK:		return MessageBoxResult::Ok;
 		default:		return MessageBoxResult::None;
 		}
+#elif defined(__ANDROID__)
+		// no dialog yet: errors are shown the next time the app starts, questions get the safe answer
+		std::fprintf(stderr, "[%s] %s\n", title.c_str(), message.c_str());
+		if (icon == MessageBoxIcon::Error)
+		{
+			const char* home = std::getenv("HOME");
+			if (home)
+				if (FILE* file = std::fopen((std::string(home) + "/last_error.txt").c_str(), "a"))
+				{
+					std::fprintf(file, "%s\n", message.c_str());
+					std::fclose(file);
+				}
+		}
+		if (buttons == MessageBoxButtons::YesNoCancel || buttons == MessageBoxButtons::OkCancel)
+			return MessageBoxResult::Cancel;
+		return buttons == MessageBoxButtons::YesNo ? MessageBoxResult::No : MessageBoxResult::Ok;
 #elif defined(__APPLE__)
 		@autoreleasepool
 		{

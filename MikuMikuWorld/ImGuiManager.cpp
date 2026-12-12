@@ -2,8 +2,8 @@
 #include "ApplicationConfiguration.h"
 #include "ImGui/imgui_impl_glfw.h"
 #include "ImGui/imgui_impl_opengl3.h"
-#include "../Depends/glad/include/glad/glad.h"
-#include "../Depends/GLFW/include/GLFW/glfw3.h"
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
 #include "File.h"
 #include "UI.h"
 #include "Utilities.h"
@@ -48,7 +48,14 @@ namespace MikuMikuWorld
 		if (!ImGui_ImplGlfw_InitForOpenGL(window, true))
 			return Result(ResultStatus::Error, "Failed to initialize ImGui GLFW implementation.");
 
-		if (!ImGui_ImplOpenGL3_Init("#version 150"))
+#ifdef __ANDROID__
+		// one screen: no separate OS windows
+		io.ConfigFlags &= ~ImGuiConfigFlags_ViewportsEnable;
+		const char* glslVersion = "#version 300 es";
+#else
+		const char* glslVersion = "#version 150";
+#endif
+		if (!ImGui_ImplOpenGL3_Init(glslVersion))
 			return Result(ResultStatus::Error, "Failed to initialize ImGui OpenGL implementation.");
 
 		setBaseTheme(BaseTheme::DARK);

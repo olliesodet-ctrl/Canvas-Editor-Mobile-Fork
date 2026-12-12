@@ -150,8 +150,12 @@ namespace MikuMikuWorld
 		loadAppIcon();
 
 		glLineWidth(1.0f);
+#ifdef __ANDROID__
+		glEnable(GL_BLEND);	// glPointSize and glEnablei are not in OpenGL ES 3.0
+#else
 		glPointSize(1.0f);
 		glEnablei(GL_BLEND, 0);
+#endif
 		glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 		glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
 		glViewport(0, 0, width, height);
