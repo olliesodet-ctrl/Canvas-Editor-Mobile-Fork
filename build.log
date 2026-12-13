@@ -1,0 +1,400 @@
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+1 warning generated.
+[112/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:13:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:33:17: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+   33 |                                 ImGui::Text(getString(lbl));
+      |                                             ^~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:33:17: note: treat the string as an argument to avoid this
+   33 |                                 ImGui::Text(getString(lbl));
+      |                                             ^
+      |                                             "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:38:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+   38 |                         ImGui::Text(getString(lbl));
+      |                                     ^~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:38:16: note: treat the string as an argument to avoid this
+   38 |                         ImGui::Text(getString(lbl));
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:255:17: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  255 |                                 ImGui::Text(getString("preset_deleted"));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:255:17: note: treat the string as an argument to avoid this
+  255 |                                 ImGui::Text(getString("preset_deleted"));
+      |                                             ^
+      |                                             "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:369:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  369 |                         ImGui::Text(getString("name"));
+      |                                     ^~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:369:16: note: treat the string as an argument to avoid this
+  369 |                         ImGui::Text(getString("name"));
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:373:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  373 |                         ImGui::Text(getString("description"));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:373:16: note: treat the string as an argument to avoid this
+  373 |                         ImGui::Text(getString("description"));
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:447:23: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  447 |                         ImGui::TextWrapped(dialogText.c_str());
+      |                                            ^~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:447:23: note: treat the string as an argument to avoid this
+  447 |                         ImGui::TextWrapped(dialogText.c_str());
+      |                                            ^
+      |                                            "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:485:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  485 |                         ImGui::Text(getString("ask_save"));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:485:16: note: treat the string as an argument to avoid this
+  485 |                         ImGui::Text(getString("ask_save"));
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:486:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  486 |                         ImGui::Text(getString("warn_unsaved"));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:486:16: note: treat the string as an argument to avoid this
+  486 |                         ImGui::Text(getString("warn_unsaved"));
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:780:18: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  780 |                                         ImGui::Text(ToFullShortcutsString(*bindings[i]).c_str());
+      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:780:18: note: treat the string as an argument to avoid this
+  780 |                                         ImGui::Text(ToFullShortcutsString(*bindings[i]).c_str());
+      |                                                     ^
+      |                                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:797:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  797 |                         ImGui::Text(getString(bindings[selectedBindingIndex]->name));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:797:16: note: treat the string as an argument to avoid this
+  797 |                         ImGui::Text(getString(bindings[selectedBindingIndex]->name));
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1070:26: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1070 |                                                 ImGui::TextWrapped(getString("accent_color_help"));
+      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1070:26: note: treat the string as an argument to avoid this
+ 1070 |                                                 ImGui::TextWrapped(getString("accent_color_help"));
+      |                                                                    ^
+      |                                                                    "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1101:19: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1101 |                                                 ImGui::Text(getString("select_accent_color"));
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1101:19: note: treat the string as an argument to avoid this
+ 1101 |                                                 ImGui::Text(getString("select_accent_color"));
+      |                                                             ^
+      |                                                             "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1342:19: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1342 |                                                 ImGui::Text(getString("notes_skin"));
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1342:19: note: treat the string as an argument to avoid this
+ 1342 |                                                 ImGui::Text(getString("notes_skin"));
+      |                                                             ^
+      |                                                             "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1368:20: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1368 |                                                         ImGui::Text(getString("notes_effect"));
+      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1368:20: note: treat the string as an argument to avoid this
+ 1368 |                                                         ImGui::Text(getString("notes_effect"));
+      |                                                                     ^
+      |                                                                     "%s", 
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:132:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  132 |                         ImGui::Text(std::to_string(val).c_str());
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:622:10: note: in instantiation of function template specialization 'MikuMikuWorld::UI::addReadOnlyProperty<unsigned int>' requested here
+  622 |                                         UI::addReadOnlyProperty("Sample Rate", context.audio.getDeviceSampleRate());
+      |                                             ^
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:132:16: note: treat the string as an argument to avoid this
+  132 |                         ImGui::Text(std::to_string(val).c_str());
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:132:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  132 |                         ImGui::Text(std::to_string(val).c_str());
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:651:10: note: in instantiation of function template specialization 'MikuMikuWorld::UI::addReadOnlyProperty<int>' requested here
+  651 |                                         UI::addReadOnlyProperty("Waveform L Mip Count", context.waveformL.getUsedMipCount());
+      |                                             ^
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:132:16: note: treat the string as an argument to avoid this
+  132 |                         ImGui::Text(std::to_string(val).c_str());
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:132:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  132 |                         ImGui::Text(std::to_string(val).c_str());
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.cpp:652:10: note: in instantiation of function template specialization 'MikuMikuWorld::UI::addReadOnlyProperty<unsigned long>' requested here
+  652 |                                         UI::addReadOnlyProperty("Waveform L Samples", context.waveformL.mips->absoluteSamples.size());
+      |                                             ^
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:132:16: note: treat the string as an argument to avoid this
+  132 |                         ImGui::Text(std::to_string(val).c_str());
+      |                                     ^
+      |                                     "%s", 
+19 warnings generated.
+[113/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreContext.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreContext.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreContext.h:8:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Jacket.h:2:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Rendering/Texture.h:6:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreContext.cpp:4:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+2 warnings generated.
+[114/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Stopwatch.cpp.o
+[115/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditor.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditor.cpp:4:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:13:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditor.cpp:4:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditor.cpp:1137:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1137 |                         ImGui::Text(fps.c_str());
+      |                                     ^~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditor.cpp:1137:16: note: treat the string as an argument to avoid this
+ 1137 |                         ImGui::Text(fps.c_str());
+      |                                     ^
+      |                                     "%s", 
+3 warnings generated.
+[116/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp:4:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp:6:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ResourceManager.h:3:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Rendering/Texture.h:6:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp:144:15: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  144 |                 ImGui::Text(label);
+      |                             ^~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp:144:15: note: treat the string as an argument to avoid this
+  144 |                 ImGui::Text(label);
+      |                             ^
+      |                             "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp:298:23: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  298 |                         ImGui::TextWrapped(label);
+      |                                            ^~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.cpp:298:23: note: treat the string as an argument to avoid this
+  298 |                         ImGui::TextWrapped(label);
+      |                                            ^
+      |                                            "%s", 
+4 warnings generated.
+[117/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializeWindow.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializeWindow.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:13:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializeWindow.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializeWindow.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:21:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditor.h:2:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorWindows.h:2:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/NotesPreset.h:3:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/IO.h:88:43: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+   88 |                 auto length = std::snprintf(nullptr, 0, format, formatting::to_printable(std::forward<Args>(args)) ...) + 1;
+      |                                                         ^~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializeWindow.cpp:242:9: note: in instantiation of function template specialization 'IO::formatString<>' requested here
+  242 |                                 IO::formatString(getString("export_successful")),
+      |                                     ^
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/IO.h:88:43: note: treat the string as an argument to avoid this
+   88 |                 auto length = std::snprintf(nullptr, 0, format, formatting::to_printable(std::forward<Args>(args)) ...) + 1;
+      |                                                         ^
+      |                                                         "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/IO.h:93:36: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+   93 |                 std::snprintf(buf.get(), length, format, formatting::to_printable(std::forward<Args>(args)) ...);
+      |                                                  ^~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/IO.h:93:36: note: treat the string as an argument to avoid this
+   93 |                 std::snprintf(buf.get(), length, format, formatting::to_printable(std::forward<Args>(args)) ...);
+      |                                                  ^
+      |                                                  "%s", 
+4 warnings generated.
+[118/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:2:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:13:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:2:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:1845:15: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1845 |                 ImGui::Text(str);
+      |                             ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:1845:15: note: treat the string as an argument to avoid this
+ 1845 |                 ImGui::Text(str);
+      |                             ^
+      |                             "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:1850:37: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1850 |                         ImGui::TextColored(ImColor(col), str);
+      |                                                          ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:1850:37: note: treat the string as an argument to avoid this
+ 1850 |                         ImGui::TextColored(ImColor(col), str);
+      |                                                          ^
+      |                                                          "%s", 
+4 warnings generated.
+[119/125] Building OBJCXX object CMakeFiles/CanvasEditor.dir/ios_media.mm.o
+[120/125] Linking CXX static library canvas/libcanvas_core.a
+[121/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:3:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:13:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:3:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:1251:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1251 |                         ImGui::Text(rhythmString);
+      |                                     ^~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:1251:16: note: treat the string as an argument to avoid this
+ 1251 |                         ImGui::Text(rhythmString);
+      |                                     ^
+      |                                     "%s", 
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:2704:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 2704 |                         ImGui::Text(getString(editLabel));
+      |                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:2704:16: note: treat the string as an argument to avoid this
+ 2704 |                         ImGui::Text(getString(editLabel));
+      |                                     ^
+      |                                     "%s", 
+4 warnings generated.
+[122/125] Building CXX object CMakeFiles/CanvasEditor.dir/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/main.cpp.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/main.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:13:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/main.cpp:1:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+2 warnings generated.
+[123/125] Building OBJCXX object CMakeFiles/CanvasEditor.dir/ios_platform.mm.o
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/ios/ios_platform.mm:11:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/GLFW/glfw3.h:3:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/mobile/compat/glad/glad.h:4:9: warning: 'GLES_SILENCE_DEPRECATION' macro redefined [-Wmacro-redefined]
+    4 | #define GLES_SILENCE_DEPRECATION
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define GLES_SILENCE_DEPRECATION 1
+      |         ^
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/ios/ios_platform.mm:25:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Application.h:22:
+In file included from /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ImGuiManager.h:2:
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  139 |                         ImGui::Text(val);
+      |                                     ^~~
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/UI.h:139:16: note: treat the string as an argument to avoid this
+  139 |                         ImGui::Text(val);
+      |                                     ^
+      |                                     "%s", 
+2 warnings generated.
+[124/125] Linking CXX executable CanvasEditor.app/CanvasEditor
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/res/canvas_icon.png
+  /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/build-ios/CanvasEditor.app/AppIcon60x60@2x.png
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/res/canvas_icon.png
+  /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/build-ios/CanvasEditor.app/AppIcon60x60@3x.png
+/Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/res/canvas_icon.png
+  /Users/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/build-ios/CanvasEditor.app/AppIcon76x76@2x~ipad.png
+build-ios/CanvasEditor.app/Info.plist: OK
+files:      832 expected,      832 in the app
