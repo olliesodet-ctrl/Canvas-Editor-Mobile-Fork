@@ -15,11 +15,11 @@ Some online features are coming soon, Like Browse!
 
 | Platform | File |
 |---|---|
-| Windows (x64) | `CanvasEditor-x-windows-x64.zip` |
-| macOS (Apple silicon) | `CanvasEditor-x-macos-arm64.zip` |
+| Android | `CanvasEditor-mobile.apk` |
+| iOS | `CanvasEditor-ios.ipa` |
 
 > [!NOTE]
-> The builds are not code-signed, so macOS and Windows may warn the first time you open them.
+> Since the builds are downloaded from here, Android may ask you to turn on play protect, this is a personal choice.
 
 ## What Canvas adds
 
