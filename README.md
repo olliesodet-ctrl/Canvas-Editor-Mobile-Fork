@@ -1,5 +1,7 @@
 # Canvas Editor
 
+(⚠️NOTE THAT MOBILE FORKS ARE STILL IN THE WORKS SO THEY MIGHT BE BROKEN⚠️) 
+
 Note on Canvas Editor development: This project is not abandoned. A V2 of Canvas Editor is currently in the works. Im making sure it's perfect before release.
 
 Chart Editor for Project SEKAI and Sonolus. 
@@ -15,8 +17,6 @@ Some online features are coming soon, Like Browse!
 |---|---|
 | Windows (x64) | `CanvasEditor-x-windows-x64.zip` |
 | macOS (Apple silicon) | `CanvasEditor-x-macos-arm64.zip` |
-| macOS (Intel) | `CanvasEditor-x-macos-x86_64.zip` |
-| Linux (x64) | `CanvasEditor-x-linux-x64.zip` |
 
 > [!NOTE]
 > The builds are not code-signed, so macOS and Windows may warn the first time you open them.
