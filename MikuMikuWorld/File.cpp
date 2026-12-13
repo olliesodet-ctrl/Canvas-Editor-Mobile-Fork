@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <shlobj.h>
 #endif
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 #include <AppKit/AppKit.h>
 #endif
 #include <algorithm>
@@ -348,14 +348,14 @@ namespace IO
 
 		filterIndex = ofn.nFilterIndex - 1;
 		return FileDialogResult::OK;
-#elif defined(__ANDROID__)
-		if (selectType == DialogSelectType::Folder || !androidPickFile)
+#elif defined(CANVAS_MOBILE)
+		if (selectType == DialogSelectType::Folder || !mobilePickFile)
 			return FileDialogResult::Cancel;
 		const bool save = type == DialogType::Save;
 		std::string extension = defaultExtension;
 		if (!extension.empty() && extension[0] == '.')
 			extension.erase(0, 1);
-		outputFilename = androidPickFile(save, save ? File::getFilename(inputFilename) : std::string{}, save ? extension : std::string{});
+		outputFilename = mobilePickFile(save, save ? File::getFilename(inputFilename) : std::string{}, save ? extension : std::string{});
 		return outputFilename.empty() ? FileDialogResult::Cancel : FileDialogResult::OK;
 #elif defined(__APPLE__)
 		@autoreleasepool

@@ -27,7 +27,7 @@
 LRESULT CALLBACK wndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 #endif
 
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 // main.cpp (Objective-C++): the Dock icon; empty path = the bundle's icon
 void setMacDockIcon(const std::string& path);
 // main.cpp: points the app menu's "About Canvas Editor" at Canvas's own About window (the standard

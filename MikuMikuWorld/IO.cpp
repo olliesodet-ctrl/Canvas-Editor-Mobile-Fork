@@ -6,7 +6,7 @@
 #endif
 #include <cstdlib>
 #include <cstring>
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 #include <AppKit/AppKit.h>
 #endif
 #include <algorithm>
@@ -68,20 +68,20 @@ namespace IO
 		case IDOK:		return MessageBoxResult::Ok;
 		default:		return MessageBoxResult::None;
 		}
-#elif defined(__ANDROID__)
+#elif defined(CANVAS_MOBILE)
 		std::fprintf(stderr, "[%s] %s\n", title.c_str(), message.c_str());
 		if (icon == MessageBoxIcon::Error)
 		{
 			// kept for the next start, in case the app cannot show it now
 			const char* home = std::getenv("HOME");
-			if (home && !androidMessage)
+			if (home && !mobileMessage)
 				if (FILE* file = std::fopen((std::string(home) + "/last_error.txt").c_str(), "a"))
 				{
 					std::fprintf(file, "%s\n", message.c_str());
 					std::fclose(file);
 				}
 		}
-		const int choice = androidMessage ? androidMessage(title, message, static_cast<int>(buttons)) : -1;
+		const int choice = mobileMessage ? mobileMessage(title, message, static_cast<int>(buttons)) : -1;
 		switch (buttons)
 		{
 		case MessageBoxButtons::OkCancel:	return choice == 0 ? MessageBoxResult::Ok : MessageBoxResult::Cancel;
@@ -318,6 +318,8 @@ namespace IO
 			return;
 #if defined(_WIN32)
 		ShellExecuteW(NULL, L"open", mbToWideStr(target).c_str(), NULL, NULL, SW_SHOWNORMAL);
+#elif defined(CANVAS_IOS)
+		// no shell on iOS
 #elif defined(__APPLE__)
 		std::system(("open " + shellQuote(target) + " >/dev/null 2>&1 &").c_str());
 #else

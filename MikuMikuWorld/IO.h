@@ -10,12 +10,12 @@
 
 namespace IO
 {
-#ifdef __ANDROID__
-	// Android's own pop-ups and file picker, set up by android_platform.cpp (both wait for the person)
+#ifdef CANVAS_MOBILE
+	// the phone's own pop-ups and file picker, set up by the Android / iOS platform code (both wait for the person)
 	// buttons: MessageBoxButtons as a number; returns 0 = first button, 1 = second, 2 = third
-	inline int (*androidMessage)(const std::string& title, const std::string& message, int buttons) = nullptr;
+	inline int (*mobileMessage)(const std::string& title, const std::string& message, int buttons) = nullptr;
 	// returns the path of a private copy of the chosen file, "" when cancelled
-	inline std::string (*androidPickFile)(bool save, const std::string& suggestedName, const std::string& extension) = nullptr;
+	inline std::string (*mobilePickFile)(bool save, const std::string& suggestedName, const std::string& extension) = nullptr;
 #endif
 
 	enum class MessageBoxButtons : uint8_t

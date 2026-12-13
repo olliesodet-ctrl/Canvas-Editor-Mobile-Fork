@@ -40,8 +40,10 @@ namespace Canvas::Video
 		const std::string& getError() const { return error; }
 		// what decodes the open movie: "Windows" (Media Foundation) or "ffmpeg"
 		const char* getDecoder() const { return native ? NATIVE_DECODER : "ffmpeg"; }
-#ifdef __ANDROID__
+#if defined(__ANDROID__)
 		static constexpr const char* NATIVE_DECODER = "Android";
+#elif defined(CANVAS_IOS)
+		static constexpr const char* NATIVE_DECODER = "iOS";
 #else
 		static constexpr const char* NATIVE_DECODER = "Windows";
 #endif

@@ -12,7 +12,8 @@ set(CANVAS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 # ours first, so <glad/glad.h> and <GLFW/glfw3.h> are the Android stand-ins everywhere
 # the NDK makes this warning an error; the editor's ImGui::Text(variable) calls are how upstream builds
 add_compile_options(-Wno-format-security)
-include_directories(BEFORE "${CMAKE_CURRENT_SOURCE_DIR}/compat")
+add_compile_definitions(CANVAS_MOBILE)
+include_directories(BEFORE "${ROOT}/mobile/compat")
 add_subdirectory("${ROOT}" canvas)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -32,7 +33,7 @@ add_library(canvaseditor SHARED
 # the desktop entry point is called from android_platform.cpp
 set_source_files_properties("${SRC_DIR}/main.cpp" PROPERTIES COMPILE_DEFINITIONS "main=canvas_main")
 
-target_include_directories(canvaseditor PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${GLUE}" "${DEPS_DIR}/miniaudio" "${DEPS_DIR}/stb_vorbis")
+target_include_directories(canvaseditor PRIVATE "${ROOT}/mobile" "${CMAKE_CURRENT_SOURCE_DIR}" "${GLUE}" "${DEPS_DIR}/miniaudio" "${DEPS_DIR}/stb_vorbis")
 target_compile_definitions(canvaseditor PRIVATE IMGUI_IMPL_OPENGL_ES3)
 target_link_libraries(canvaseditor PRIVATE canvas_core android log EGL GLESv3 mediandk)
 target_link_options(canvaseditor PRIVATE -u ANativeActivity_onCreate)

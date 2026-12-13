@@ -1,4 +1,4 @@
-// Android: the part of the GLFW API the editor uses, implemented in android_platform.cpp.
+// Android and iOS: the part of the GLFW API the editor uses, implemented by each platform file.
 #pragma once
 #include <glad/glad.h>
 

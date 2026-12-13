@@ -574,8 +574,8 @@ void android_main(android_app* state)
 	std::string program = filesDir + "/CanvasEditor";
 	char* argv[] = { program.data(), nullptr };
 	mainThread = std::this_thread::get_id();
-	IO::androidMessage = showMessage;
-	IO::androidPickFile = pickFile;
+	IO::mobileMessage = showMessage;
+	IO::mobilePickFile = pickFile;
 	editorRunning = true;
 	canvas_main(1, argv);
 	editorRunning = false;

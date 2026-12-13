@@ -48,7 +48,7 @@ namespace MikuMikuWorld
 		if (!ImGui_ImplGlfw_InitForOpenGL(window, true))
 			return Result(ResultStatus::Error, "Failed to initialize ImGui GLFW implementation.");
 
-#ifdef __ANDROID__
+#ifdef CANVAS_MOBILE
 		// one screen: no separate OS windows
 		io.ConfigFlags &= ~ImGuiConfigFlags_ViewportsEnable;
 		const char* glslVersion = "#version 300 es";

@@ -150,7 +150,7 @@ namespace MikuMikuWorld
 		loadAppIcon();
 
 		glLineWidth(1.0f);
-#ifdef __ANDROID__
+#ifdef CANVAS_MOBILE
 		glEnable(GL_BLEND);	// glPointSize and glEnablei are not in OpenGL ES 3.0
 #else
 		glPointSize(1.0f);
@@ -201,7 +201,7 @@ namespace MikuMikuWorld
 			glBindTexture(GL_TEXTURE_2D, 0);
 		}
 		stbi_image_free(pixels);
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 		setMacDockIcon(custom ? file : std::string{});
 #endif
 	}

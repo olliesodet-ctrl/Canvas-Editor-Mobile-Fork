@@ -358,7 +358,7 @@ namespace MikuMikuWorld
 
 	void Application::update()
 	{
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 		static bool aboutHooked = false;
 		if (!aboutHooked)
 			aboutHooked = hookMacAboutMenu();
@@ -374,7 +374,7 @@ namespace MikuMikuWorld
 			language = config.language;
 		}
 
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 		// GLFW reports Retina backing scale here, but the UI already renders in logical points
 		// (the framebuffer is scaled by the backend). Applying it again makes the UI oversized.
 		float dpiScale = 1.0f;

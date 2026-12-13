@@ -5,7 +5,7 @@
 #include <windows.h>
 #else
 #include <filesystem>
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 #import <AppKit/AppKit.h>
 #endif
 #endif
@@ -15,7 +15,7 @@
 namespace mmw = MikuMikuWorld;
 mmw::Application app;
 
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 @interface MMWMacApplicationDelegate : NSObject<NSApplicationDelegate>
 @end
 
@@ -230,7 +230,7 @@ LRESULT CALLBACK wndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 #else
 int main(int argc, char** argv)
 {
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(CANVAS_IOS)
 	@autoreleasepool
 	{
 		NSApplication* application = [NSApplication sharedApplication];

@@ -1,4 +1,4 @@
-#include "android_media.h"
+#include "mobile_media.h"
 
 #include <media/NdkImageReader.h>
 #include <media/NdkMediaCodec.h>
@@ -10,7 +10,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace AndroidMedia
+namespace MobileMedia
 {
 	namespace
 	{

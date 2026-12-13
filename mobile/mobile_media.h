@@ -1,11 +1,11 @@
-// Android's own audio and video decoders (MediaCodec), for what the desktop app leaves to Windows or ffmpeg.
+// The phone's own audio and video decoders (MediaCodec / AVFoundation), for what the desktop app leaves to Windows or ffmpeg.
 #pragma once
 #include <cstdint>
 #include <functional>
 #include <string>
 #include <vector>
 
-namespace AndroidMedia
+namespace MobileMedia
 {
 	// The first audio track of a file as 16-bit samples; `samples` is allocated with new[].
 	bool decodeAudio(const std::string& file, int16_t*& samples, uint32_t& channels, uint32_t& sampleRate, uint64_t& frames, std::string& error);

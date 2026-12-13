@@ -105,7 +105,7 @@ else()
     endif()
 endif()
 
-if(APPLE)
+if(APPLE AND NOT IOS)	# the iOS build sets itself up in ios/CMakeLists.txt
     enable_language(OBJC)
     enable_language(OBJCXX)
     set_source_files_properties(

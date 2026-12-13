@@ -1,0 +1,68 @@
+name: iOS app
+
+on:
+  push:
+    branches: [android]
+    paths-ignore: ['**.md', 'android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          set -o pipefail
+          {
+            command -v ninja || brew install ninja
+            cmake -S ios -B build-ios -G Ninja -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos \
+              -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCMAKE_BUILD_TYPE=Release
+            cmake --build build-ios --target CanvasEditor
+          } 2>&1 | tee build.log
+
+      # unsigned: the sideloading app signs it with the installer's own Apple ID
+      - name: Package
+        run: |
+          set -o pipefail
+          {
+            APP="$(find build-ios -name CanvasEditor.app -type d | head -n 1)"
+            for icon in AppIcon60x60@2x:120 AppIcon60x60@3x:180 'AppIcon76x76@2x~ipad:152'; do
+              sips -s format png -z "${icon#*:}" "${icon#*:}" MikuMikuWorld/res/canvas_icon.png --out "$APP/${icon%:*}.png"
+            done
+            plutil -lint "$APP/Info.plist"
+            want=$(cd MikuMikuWorld/res && find . -type f ! -path './models/*' ! -path './ort/*' | wc -l)
+            have=$(cd "$APP/res" && find . -type f | wc -l)
+            echo "files: $want expected, $have in the app"
+            test "$want" -eq "$have"
+            mkdir Payload
+            cp -R "$APP" Payload/
+            zip -qry CanvasEditor-ios.ipa Payload
+          } 2>&1 | tee -a build.log
+
+      - name: Publish the app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "ios-${GITHUB_RUN_NUMBER}" CanvasEditor-ios.ipa \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Canvas Editor for iOS, test build ${GITHUB_RUN_NUMBER}" \
+            --notes "Unsigned test build for sideloading (SideStore, AltStore, Sideloadly). iOS 15 or newer."
+
+      - name: Save the build log
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir out && cd out
+          git init -q -b build-log-ios
+          { echo "result: $RESULT"; echo "commit: $GITHUB_SHA"; echo "run: $GITHUB_RUN_NUMBER"; } > status.txt
+          grep -nE 'error:|Error|FAILED|Undefined|files:' ../build.log | cut -c1-600 | head -n 200 > errors.txt || true
+          tail -n 400 ../build.log > build.log 2>/dev/null || true
+          git add .
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build $GITHUB_RUN_NUMBER: $RESULT"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-log-ios
