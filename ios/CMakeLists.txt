@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(CanvasEditorIOS C CXX OBJC OBJCXX)
 
-set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/..")
+get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)	# no "..": source file paths must match
 set(SRC_DIR "${ROOT}/MikuMikuWorld")
 set(DEPS_DIR "${ROOT}/Depends")
 
