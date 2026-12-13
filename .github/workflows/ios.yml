@@ -66,3 +66,46 @@ jobs:
           git add .
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build $GITHUB_RUN_NUMBER: $RESULT"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-log-ios
+
+  # starts the app on a simulated iPhone: does it stay open, and what does it show?
+  simulator:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run it
+        run: |
+          mkdir out
+          {
+            command -v ninja || brew install ninja
+            cmake -S ios -B build-sim -G Ninja -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphonesimulator \
+              -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCMAKE_BUILD_TYPE=RelWithDebInfo
+            cmake --build build-sim --target CanvasEditor > out/build.log 2>&1 || { tail -n 100 out/build.log; exit 1; }
+            APP="$(find build-sim -name CanvasEditor.app -type d | head -n 1)"
+            plutil -replace CFBundleSupportedPlatforms -json '["iPhoneSimulator"]' "$APP/Info.plist"
+            codesign --force --sign - "$APP"
+            ID=io.github.canvaseditor.mobile
+            DEVICE=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl boot "$DEVICE"
+            xcrun simctl bootstatus "$DEVICE" -b
+            xcrun simctl install "$DEVICE" "$APP"
+            xcrun simctl launch --console "$DEVICE" $ID > out/console.txt 2>&1 &
+            sleep 45
+            xcrun simctl io "$DEVICE" screenshot out/screen.png
+            xcrun simctl spawn "$DEVICE" launchctl list | grep -i canvaseditor || echo "NOT RUNNING"
+            DATA=$(xcrun simctl get_app_container "$DEVICE" $ID data)
+            cp "$DATA/Documents/log.txt" "$DATA/Documents/last_error.txt" out/
+            cp ~/Library/Logs/DiagnosticReports/CanvasEditor* out/
+          } 2>&1 | tee out/run.log
+
+      - name: Save what happened
+        if: always()
+        run: |
+          rm -f out/build.log.tmp
+          tail -n 200 out/build.log > out/build.tail && mv out/build.tail out/build.log || true
+          cd out
+          git init -q -b sim-log-ios
+          echo "commit: $GITHUB_SHA" > status.txt
+          git add .
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Simulator run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" sim-log-ios

@@ -10,6 +10,11 @@
 
 #include <GLFW/glfw3.h>
 
+#include <execinfo.h>
+#include <fcntl.h>
+#include <signal.h>
+#include <unistd.h>
+
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -233,6 +238,85 @@ namespace
 			return {};
 		}
 		return copy.UTF8String;
+	}
+}
+
+// ---- crash reports ----------------------------------------------------------------------------
+// written while crashing, offered for copying at the next start (as on Android)
+namespace
+{
+	char crashFile[1024];
+	char signalStack[64 * 1024];
+
+	void onCrash(int number)
+	{
+		const int file = open(crashFile, O_WRONLY | O_CREAT | O_APPEND, 0644);
+		if (file >= 0)
+		{
+			char line[] = "crashed with signal 00\n";
+			line[20] = static_cast<char>('0' + number / 10 % 10);
+			line[21] = static_cast<char>('0' + number % 10);
+			(void)!write(file, line, sizeof(line) - 1);
+			void* calls[48];
+			backtrace_symbols_fd(calls, backtrace(calls, 48), file);
+			close(file);
+		}
+		signal(number, SIG_DFL);
+		raise(number);
+	}
+
+	void onException(NSException* exception)
+	{
+		if (FILE* file = std::fopen(crashFile, "a"))
+		{
+			std::fprintf(file, "%s: %s\n", exception.name.UTF8String, exception.reason.UTF8String);
+			std::fclose(file);
+		}
+	}
+
+	void watchForCrashes(const std::string& path)
+	{
+		std::snprintf(crashFile, sizeof(crashFile), "%s", path.c_str());
+		stack_t stack{};
+		stack.ss_sp = signalStack;
+		stack.ss_size = sizeof(signalStack);
+		sigaltstack(&stack, nullptr);
+		struct sigaction action{};
+		action.sa_handler = onCrash;
+		action.sa_flags = SA_ONSTACK;
+		for (int number : { SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL, SIGTRAP })
+			sigaction(number, &action, nullptr);
+		NSSetUncaughtExceptionHandler(onException);
+	}
+
+	// the end of a text file, nil when there is none
+	NSString* tail(NSString* path, NSUInteger most)
+	{
+		NSData* data = [NSData dataWithContentsOfFile:path];
+		if (!data)
+			return nil;
+		if (data.length > most)
+			data = [data subdataWithRange:NSMakeRange(data.length - most, most)];
+		return [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]
+			?: [[NSString alloc] initWithData:data encoding:NSISOLatin1StringEncoding];
+	}
+
+	void offerReport(NSString* report)
+	{
+		__block BOOL done = NO;
+		UIAlertController* box = [UIAlertController alertControllerWithTitle:@"The editor crashed last time"
+			message:@"Copy the error and send it to whoever is fixing the app." preferredStyle:UIAlertControllerStyleAlert];
+		[box addAction:[UIAlertAction actionWithTitle:@"Copy error" style:UIAlertActionStyleDefault handler:^(UIAlertAction*) {
+			UIPasteboard.generalPasteboard.string = report;
+			done = YES;
+		}]];
+		[box addAction:[UIAlertAction actionWithTitle:@"Open the editor" style:UIAlertActionStyleDefault handler:^(UIAlertAction*) {
+			done = YES;
+		}]];
+		[topController() presentViewController:box animated:YES completion:nil];
+		while (!done)
+			runLoop(0.05);
+		afterModal();
 	}
 }
 
@@ -574,12 +658,26 @@ void ImGui_ImplGlfw_NewFrame()
 	editorRunning = true;
 	UIApplication.sharedApplication.idleTimerDisabled = YES;
 
+	// what went wrong last time, read before this start's log replaces the old one
+	NSString* errorPath = [documents() stringByAppendingPathComponent:@"last_error.txt"];
+	NSString* report = tail(errorPath, 6000);
+	if (report)
+	{
+		report = [NSString stringWithFormat:@"Canvas Editor iOS error (iOS %@)\n%@\n--- log ---\n%@", UIDevice.currentDevice.systemVersion,
+			report, tail([documents() stringByAppendingPathComponent:@"log.txt"], 3000) ?: @""];
+		[NSFileManager.defaultManager removeItemAtPath:errorPath error:nil];
+	}
+
 	// what the desktop app prints goes to a file the Files app can show
 	const std::string log = std::string(documents().UTF8String) + "/log.txt";
 	(void)!std::freopen(log.c_str(), "w", stdout);
 	(void)!std::freopen(log.c_str(), "a", stderr);
 	setvbuf(stdout, nullptr, _IOLBF, 0);
 	setvbuf(stderr, nullptr, _IONBF, 0);
+
+	watchForCrashes(errorPath.UTF8String);
+	if (report)
+		offerReport(report);
 
 	IO::mobileMessage = showMessage;
 	IO::mobilePickFile = pickFile;
