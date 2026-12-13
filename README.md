@@ -29,7 +29,7 @@ Some online features are coming soon, Like Browse!
 - **Formats**: open anything; export `.mmws`, `.ccmmws`, `.sus`, MusicScoreData `.json`, `.usc`, Sonolus LevelData.
   Canvas's own file format is `.ce` and `.mmws` still opens and exports fine.
 - **Score Preview** with the game's own UI art, card cut-ins, FEVER and SUPER FEVER, and the game's sounds.
-- **Video export** of the preview to `.mp4`. (up to 4K 60FPS!)
+- **Video export (WIP)** of the preview to `.mp4`. (up to 4K 60FPS!)
 
 ## Screenshots
 ### SEKAI UI (Dark)
