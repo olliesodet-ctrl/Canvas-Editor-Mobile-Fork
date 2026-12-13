@@ -19,7 +19,7 @@ add_subdirectory("${ROOT}" canvas)
 
 # miniaudio's iOS part is Objective-C
 set_source_files_properties("${SRC_DIR}/Canvas/Core/AudioCodecs.cpp" TARGET_DIRECTORY canvas_core
-    PROPERTIES LANGUAGE OBJCXX COMPILE_OPTIONS "-fobjc-arc")
+    PROPERTIES COMPILE_OPTIONS "-xobjective-c++;-fobjc-arc")
 
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS "${SRC_DIR}/*.cpp")
 get_target_property(CORE_SOURCES canvas_core SOURCES)
