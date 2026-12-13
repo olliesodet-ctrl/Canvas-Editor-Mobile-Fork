@@ -39,7 +39,12 @@ namespace Canvas::Video
 		const std::string& getFile() const { return file; }
 		const std::string& getError() const { return error; }
 		// what decodes the open movie: "Windows" (Media Foundation) or "ffmpeg"
-		const char* getDecoder() const { return native ? "Windows" : "ffmpeg"; }
+		const char* getDecoder() const { return native ? NATIVE_DECODER : "ffmpeg"; }
+#ifdef __ANDROID__
+		static constexpr const char* NATIVE_DECODER = "Android";
+#else
+		static constexpr const char* NATIVE_DECODER = "Windows";
+#endif
 		int getWidth() const { return width; }
 		int getHeight() const { return height; }
 		double getDuration() const { return duration; }

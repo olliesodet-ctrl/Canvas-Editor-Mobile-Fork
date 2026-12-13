@@ -7,6 +7,9 @@
 #include "Sound.h"
 #include "../Canvas/Core/AudioCodecs.h"
 #include <algorithm>
+#ifdef __ANDROID__
+#include "android_media.h"
+#endif
 
 namespace Audio
 {
@@ -48,6 +51,21 @@ namespace Audio
 		std::string fileExtension = IO::File::getFileExtension(filename);
 		std::transform(fileExtension.begin(), fileExtension.end(), fileExtension.begin(), ::tolower);
 
+#ifdef __ANDROID__
+		// Android's decoders read the rest: m4a, aac, opus, the sound of a video...
+		if (!isSupportedFileFormat(fileExtension))
+		{
+			int16_t* decoded = nullptr;
+			uint32_t channels{}, sampleRate{};
+			uint64_t frameCount{};
+			std::string error;
+			if (!AndroidMedia::decodeAudio(filename, decoded, channels, sampleRate, frameCount, error))
+				return mmw::Result(mmw::ResultStatus::Error, error);
+
+			sound.initialize(IO::File::getFilenameWithoutExtension(filename), sampleRate, channels, frameCount, decoded);
+			return mmw::Result::Ok();
+		}
+#endif
 		if (!isSupportedFileFormat(fileExtension))
 			return mmw::Result(mmw::ResultStatus::Error, "Unsupported file format");
 

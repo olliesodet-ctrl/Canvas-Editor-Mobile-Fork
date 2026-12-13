@@ -332,13 +332,20 @@ namespace
 
 	int showMessage(const std::string& title, const std::string& message, int buttons)
 	{
-		if (std::this_thread::get_id() != mainThread)
+		const bool background = std::this_thread::get_id() != mainThread;
+		if (background && buttons != 0)
 			return -1;	// only the drawing thread can wait for an answer
 		JNIEnv* env = java();
 		jbyteArray t = toBytes(env, title), m = toBytes(env, message);
-		env->CallVoidMethod(android->activity->clazz, method(env, "showMessage", "([B[BI)V"), t, m, buttons);
+		env->CallVoidMethod(android->activity->clazz, method(env, "showMessage", "([B[BI)V"), t, m, background ? -1 : buttons);
 		env->DeleteLocalRef(t);
 		env->DeleteLocalRef(m);
+		if (background)
+		{
+			// just shown, nobody waits
+			android->activity->vm->DetachCurrentThread();
+			return 0;
+		}
 		const std::string answer = waitForAnswer();
 		return answer.empty() ? -1 : answer[0] - '0';
 	}

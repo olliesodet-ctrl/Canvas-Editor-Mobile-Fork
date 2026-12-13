@@ -11,6 +11,9 @@
 #include <csignal>
 #include <filesystem>
 #include <regex>
+#ifdef __ANDROID__
+#include "android_media.h"
+#endif
 #ifdef _WIN32
 #include <windows.h>
 #include <mfapi.h>
@@ -475,6 +478,13 @@ void main()
 #ifdef _WIN32
 		// Windows decodes MP4 (H.264 / HEVC with its extension), WMV, AVI...; ffmpeg only when it cannot
 		native = probeNative(movie, sourceWidth, sourceHeight, duration);
+#elif defined(__ANDROID__)
+		native = AndroidMedia::probeVideo(movie, sourceWidth, sourceHeight, duration);
+		if (!native)
+		{
+			error = "Android cannot play this video (MP4 / H.264 works)";
+			return false;
+		}
 #endif
 		if (!native)
 		{
@@ -940,6 +950,47 @@ void main()
 			pictureEnd = time + frameLength;
 		}
 		release(reader);
+#elif defined(__ANDROID__)
+		// the movie's own frames on the player's steady clock, as above
+		std::vector<unsigned char> picture;
+		double pictureEnd = 0.0;
+		long tick = 0;
+		auto emitUntil = [&](double limit) {
+			while (!picture.empty())
+			{
+				const double time = startTime + tick / fps;
+				if (time >= limit - 1e-6)
+					return true;
+				Frame frame;
+				frame.time = time;
+				frame.pixels = picture;
+				frame.bt709 = sourceHeight >= 720;
+				if (!pushFrame(std::move(frame)))
+					return false;
+				++tick;
+			}
+			return true;
+		};
+		auto isStopping = [&] {
+			std::lock_guard lock(mutex);
+			return stopping;
+		};
+		std::string problem;
+		const bool decoded = AndroidMedia::decodeVideo(file, startTime, sourceWidth, sourceHeight, isStopping,
+			[&](double time, const std::vector<unsigned char>& next) {
+				if (!emitUntil(time))
+					return false;
+				picture = next;
+				pictureEnd = time + 1.0 / fps;
+				return true;
+			}, problem);
+		if (decoded && !isStopping())
+			emitUntil(pictureEnd);
+		if (!decoded)
+		{
+			std::lock_guard lock(mutex);
+			decodeError = problem;
+		}
 #endif
 		finish();
 	}

@@ -82,12 +82,16 @@ public class EditorActivity extends NativeActivity {
     }
 
     public void showMessage(byte[] title, byte[] message, int buttons) {
-        answer = null;
+        if (buttons >= 0) answer = null;          // -1: nobody is waiting for this one
         String heading = new String(title, StandardCharsets.UTF_8);
         String text = new String(message, StandardCharsets.UTF_8);
         runOnUiThread(() -> {
             AlertDialog.Builder box = new AlertDialog.Builder(this).setTitle(heading).setMessage(text)
-                    .setOnCancelListener(d -> reply("2"));
+                    .setOnCancelListener(d -> { if (buttons >= 0) reply("2"); });
+            if (buttons < 0) {
+                box.setPositiveButton("OK", null).show();
+                return;
+            }
             // the order of MessageBoxButtons: Ok, OkCancel, YesNo, YesNoCancel
             box.setPositiveButton(buttons >= 2 ? "Yes" : "OK", (d, w) -> reply("0"));
             if (buttons == 1) box.setNegativeButton("Cancel", (d, w) -> reply("1"));
