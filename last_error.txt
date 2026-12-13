@@ -1,0 +1,17 @@
+crashed with signal 11
+0   CanvasEditor                        0x0000000100cbacec _ZN12_GLOBAL__N_17onCrashEi + 188
+1   libsystem_platform.dylib            0x00000001011c76a0 _sigtramp + 52
+2   CanvasEditor                        0x0000000100cb6c14 _Z11canvas_mainiPPc + 1248
+3   CanvasEditor                        0x0000000100cb9448 -[CanvasSceneDelegate runEditor] + 1984
+4   Foundation                          0x0000000180f0f124 __NSFireDelayedPerform + 332
+5   CoreFoundation                      0x0000000180429a2c __CFRUNLOOP_IS_CALLING_OUT_TO_A_TIMER_CALLBACK_FUNCTION__ + 28
+6   CoreFoundation                      0x0000000180429704 __CFRunLoopDoTimer + 916
+7   CoreFoundation                      0x0000000180428de0 __CFRunLoopDoTimers + 284
+8   CoreFoundation                      0x0000000180423824 __CFRunLoopRun + 1788
+9   CoreFoundation                      0x0000000180422cec CFRunLoopRunSpecific + 536
+10  GraphicsServices                    0x0000000191004d00 GSEventRunModal + 164
+11  UIKitCore                           0x0000000185c597d4 -[UIApplication _run] + 796
+12  UIKitCore                           0x0000000185c5dba0 UIApplicationMain + 124
+13  CanvasEditor                        0x0000000100cbabf4 main + 80
+14  dyld                                0x000000010127d3d4 start_sim + 20
+15  ???                                 0x00000001013e2b98 0x0 + 4315818904
