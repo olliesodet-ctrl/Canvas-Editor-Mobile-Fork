@@ -1,0 +1,322 @@
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Checking the license for package NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 27.2.12479018 accepted.
+Preparing "Install NDK (Side by side) 27.2.12479018 v.27.2.12479018".
+"Install NDK (Side by side) 27.2.12479018 v.27.2.12479018" ready.
+Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27.2.12479018
+"Install NDK (Side by side) 27.2.12479018 v.27.2.12479018" complete.
+"Install NDK (Side by side) 27.2.12479018 v.27.2.12479018" finished.
+
+> Task :app:copyCanvasAssets
+> Task :app:preBuild
+> Task :app:preReleaseBuild
+
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+C/C++: ninja: Entering directory `/home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/android/app/.cxx/RelWithDebInfo/5e646a2j/arm64-v8a'
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:658:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   658 |                                 api->GetTensorMutableData(result[swapped ? 1 : 0], reinterpret_cast<void**>(&beat));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:659:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   659 |                                 api->GetTensorMutableData(result[swapped ? 0 : 1], reinterpret_cast<void**>(&down));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: 2 warnings generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Localization.cpp:2:
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/DefaultLanguage.h:7:44: warning: 'extern' variable has an initializer [-Wextern-initializer]
+C/C++:     7 |         extern std::map<std::string, std::string> en
+C/C++:       |                                                   ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Particle.cpp:388:41: warning: implicit conversion from 'type' (aka 'unsigned int') to 'float' changes value from 4294967295 to 4294967296 [-Wimplicit-const-int-float-conversion]
+C/C++:   388 |                         uint32_t seed = globalRandom.get() * std::numeric_limits<uint32_t>::max();
+C/C++:       |                                                            ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Particle.cpp:594:13: warning: 4 enumeration values not handled in switch: 'World', 'Local', 'Facing'... [-Wswitch]
+C/C++:   594 |                                 switch (ref.alignment)
+C/C++:       |                                         ^~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Particle.cpp:591:12: warning: enumeration values 'Mesh' and 'None' not handled in switch [-Wswitch]
+C/C++:   591 |                         switch (ref.renderMode)
+C/C++:       |                                 ^~~~~~~~~~~~~~
+C/C++: 3 warnings generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.cpp:1:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializer.h:3:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Score.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Note.h:3:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/vector:325:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/formatter_bool.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/concepts.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/format_parse_context.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/string_view:936:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/algorithm:1810:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__algorithm/for_each.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__ranges/movable_box.h:23:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/optional:1294:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/memory:939:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/shared_ptr.h:33:
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:66:5: warning: delete called on 'MikuMikuWorld::SonolusEngine' that is abstract but has non-virtual destructor [-Wdelete-abstract-non-virtual-dtor]
+C/C++:    66 |     delete __ptr;
+C/C++:       |     ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:270:7: note: in instantiation of member function 'std::default_delete<MikuMikuWorld::SonolusEngine>::operator()' requested here
+C/C++:   270 |       __ptr_.second()(__tmp);
+C/C++:       |       ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:240:71: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::reset' requested here
+C/C++:   240 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }
+C/C++:       |                                                                       ^
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:17:3: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::~unique_ptr' requested here
+C/C++:    17 |                 SonolusSerializer(std::unique_ptr<SonolusEngine>&& engine, bool compressData = true, bool prettyDump = false)
+C/C++:       |                 ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:1378:22: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+C/C++:  1378 |                 minNoteYDistance = INT_MAX;
+C/C++:       |                                  ~ ^~~~~~~
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/limits.h:46:19: note: expanded from macro 'INT_MAX'
+C/C++:    46 | #define INT_MAX   __INT_MAX__
+C/C++:       |                   ^~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/android/app/.cxx/RelWithDebInfo/5e646a2j/arm64-v8a/<built-in>:119:21: note: expanded from macro '__INT_MAX__'
+C/C++:   119 | #define __INT_MAX__ 2147483647
+C/C++:       |                     ^~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Utilities.cpp:134:52: warning: implicit conversion from 'unsigned int' to 'float' changes value from 4294967295 to 4294967296 [-Wimplicit-const-int-float-conversion]
+C/C++:   134 |                 return (min - max) * ((float)(xorShift() << 9) / 0xFFFFFFFF) + max;
+C/C++:       |                                                                ~ ^~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Localization.cpp:2:
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/DefaultLanguage.h:7:44: warning: 'extern' variable has an initializer [-Wextern-initializer]
+C/C++:     7 |         extern std::map<std::string, std::string> en
+C/C++:       |                                                   ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Utilities.cpp:134:52: warning: implicit conversion from 'unsigned int' to 'float' changes value from 4294967295 to 4294967296 [-Wimplicit-const-int-float-conversion]
+C/C++:   134 |                 return (min - max) * ((float)(xorShift() << 9) / 0xFFFFFFFF) + max;
+C/C++:       |                                                                ~ ^~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.cpp:1:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializer.h:3:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Score.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Note.h:3:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/vector:325:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/formatter_bool.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/concepts.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/format_parse_context.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/string_view:936:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/algorithm:1810:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__algorithm/for_each.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__ranges/movable_box.h:23:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/optional:1294:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/memory:939:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/shared_ptr.h:33:
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:66:5: warning: delete called on 'MikuMikuWorld::SonolusEngine' that is abstract but has non-virtual destructor [-Wdelete-abstract-non-virtual-dtor]
+C/C++:    66 |     delete __ptr;
+C/C++:       |     ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:270:7: note: in instantiation of member function 'std::default_delete<MikuMikuWorld::SonolusEngine>::operator()' requested here
+C/C++:   270 |       __ptr_.second()(__tmp);
+C/C++:       |       ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:240:71: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::reset' requested here
+C/C++:   240 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }
+C/C++:       |                                                                       ^
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:17:3: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::~unique_ptr' requested here
+C/C++:    17 |                 SonolusSerializer(std::unique_ptr<SonolusEngine>&& engine, bool compressData = true, bool prettyDump = false)
+C/C++:       |                 ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:658:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   658 |                                 api->GetTensorMutableData(result[swapped ? 1 : 0], reinterpret_cast<void**>(&beat));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:659:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   659 |                                 api->GetTensorMutableData(result[swapped ? 0 : 1], reinterpret_cast<void**>(&down));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: 2 warnings generated.
+
+> Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]
+
+> Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
+C/C++: ninja: Entering directory `/home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/android/app/.cxx/RelWithDebInfo/5e646a2j/armeabi-v7a'
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:658:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   658 |                                 api->GetTensorMutableData(result[swapped ? 1 : 0], reinterpret_cast<void**>(&beat));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:659:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   659 |                                 api->GetTensorMutableData(result[swapped ? 0 : 1], reinterpret_cast<void**>(&down));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: 2 warnings generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Localization.cpp:2:
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/DefaultLanguage.h:7:44: warning: 'extern' variable has an initializer [-Wextern-initializer]
+C/C++:     7 |         extern std::map<std::string, std::string> en
+C/C++:       |                                                   ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Particle.cpp:388:41: warning: implicit conversion from 'type' (aka 'unsigned int') to 'float' changes value from 4294967295 to 4294967296 [-Wimplicit-const-int-float-conversion]
+C/C++:   388 |                         uint32_t seed = globalRandom.get() * std::numeric_limits<uint32_t>::max();
+C/C++:       |                                                            ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Particle.cpp:594:13: warning: 4 enumeration values not handled in switch: 'World', 'Local', 'Facing'... [-Wswitch]
+C/C++:   594 |                                 switch (ref.alignment)
+C/C++:       |                                         ^~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Particle.cpp:591:12: warning: enumeration values 'Mesh' and 'None' not handled in switch [-Wswitch]
+C/C++:   591 |                         switch (ref.renderMode)
+C/C++:       |                                 ^~~~~~~~~~~~~~
+C/C++: 3 warnings generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScorePreview.cpp:442:17: warning: implicit conversion from 'unsigned long long' to 'size_t' (aka 'unsigned int') changes value from 1469598103934665603 to 1939669891 [-Wconstant-conversion]
+C/C++:   442 |                         size_t key = 1469598103934665603ull;
+C/C++:       |                                ~~~   ^~~~~~~~~~~~~~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.cpp:1:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializer.h:3:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Score.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Note.h:3:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/vector:325:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/formatter_bool.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/concepts.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/format_parse_context.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/string_view:936:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/algorithm:1810:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__algorithm/for_each.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__ranges/movable_box.h:23:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/optional:1294:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/memory:939:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/shared_ptr.h:33:
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:66:5: warning: delete called on 'MikuMikuWorld::SonolusEngine' that is abstract but has non-virtual destructor [-Wdelete-abstract-non-virtual-dtor]
+C/C++:    66 |     delete __ptr;
+C/C++:       |     ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:270:7: note: in instantiation of member function 'std::default_delete<MikuMikuWorld::SonolusEngine>::operator()' requested here
+C/C++:   270 |       __ptr_.second()(__tmp);
+C/C++:       |       ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:240:71: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::reset' requested here
+C/C++:   240 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }
+C/C++:       |                                                                       ^
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:17:3: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::~unique_ptr' requested here
+C/C++:    17 |                 SonolusSerializer(std::unique_ptr<SonolusEngine>&& engine, bool compressData = true, bool prettyDump = false)
+C/C++:       |                 ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Utilities.cpp:134:52: warning: implicit conversion from 'unsigned int' to 'float' changes value from 4294967295 to 4294967296 [-Wimplicit-const-int-float-conversion]
+C/C++:   134 |                 return (min - max) * ((float)(xorShift() << 9) / 0xFFFFFFFF) + max;
+C/C++:       |                                                                ~ ^~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreEditorTimeline.cpp:1378:22: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+C/C++:  1378 |                 minNoteYDistance = INT_MAX;
+C/C++:       |                                  ~ ^~~~~~~
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/limits.h:46:19: note: expanded from macro 'INT_MAX'
+C/C++:    46 | #define INT_MAX   __INT_MAX__
+C/C++:       |                   ^~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/android/app/.cxx/RelWithDebInfo/5e646a2j/armeabi-v7a/<built-in>:119:21: note: expanded from macro '__INT_MAX__'
+C/C++:   119 | #define __INT_MAX__ 2147483647
+C/C++:       |                     ^~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Localization.cpp:2:
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/DefaultLanguage.h:7:44: warning: 'extern' variable has an initializer [-Wextern-initializer]
+C/C++:     7 |         extern std::map<std::string, std::string> en
+C/C++:       |                                                   ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Utilities.cpp:134:52: warning: implicit conversion from 'unsigned int' to 'float' changes value from 4294967295 to 4294967296 [-Wimplicit-const-int-float-conversion]
+C/C++:   134 |                 return (min - max) * ((float)(xorShift() << 9) / 0xFFFFFFFF) + max;
+C/C++:       |                                                                ~ ^~~~~~~~~~
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.cpp:1:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/ScoreSerializer.h:3:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Score.h:2:
+C/C++: In file included from /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Note.h:3:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/vector:325:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/formatter_bool.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/concepts.h:17:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__format/format_parse_context.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/string_view:936:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/algorithm:1810:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__algorithm/for_each.h:16:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__ranges/movable_box.h:23:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/optional:1294:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/memory:939:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/shared_ptr.h:33:
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:66:5: warning: delete called on 'MikuMikuWorld::SonolusEngine' that is abstract but has non-virtual destructor [-Wdelete-abstract-non-virtual-dtor]
+C/C++:    66 |     delete __ptr;
+C/C++:       |     ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:270:7: note: in instantiation of member function 'std::default_delete<MikuMikuWorld::SonolusEngine>::operator()' requested here
+C/C++:   270 |       __ptr_.second()(__tmp);
+C/C++:       |       ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:240:71: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::reset' requested here
+C/C++:   240 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }
+C/C++:       |                                                                       ^
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/SonolusSerializer.h:17:3: note: in instantiation of member function 'std::unique_ptr<MikuMikuWorld::SonolusEngine>::~unique_ptr' requested here
+C/C++:    17 |                 SonolusSerializer(std::unique_ptr<SonolusEngine>&& engine, bool compressData = true, bool prettyDump = false)
+C/C++:       |                 ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:658:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   658 |                                 api->GetTensorMutableData(result[swapped ? 1 : 0], reinterpret_cast<void**>(&beat));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/MikuMikuWorld/Canvas/Core/BeatDetect.cpp:659:5: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+C/C++:   659 |                                 api->GetTensorMutableData(result[swapped ? 0 : 1], reinterpret_cast<void**>(&down));
+C/C++:       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: 2 warnings generated.
+
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:mergeReleaseNativeLibs
+> Task :app:packageReleaseResources
+> Task :app:stripReleaseDebugSymbols
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseAssets
+> Task :app:mergeReleaseNativeDebugMetadata
+
+> Task :app:compileReleaseJavaWithJavac
+Note: /home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/android/app/src/main/java/io/github/canvaseditor/mobile/EditorActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseJavaResource
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:compressReleaseAssets
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797403572654.json
+[Incubating] Problems report is available at: file:///home/runner/work/Canvas-Editor-Mobile-Fork/Canvas-Editor-Mobile-Fork/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8m 7s
+47 actionable tasks: 47 executed
+845 files listed, 0 missing
