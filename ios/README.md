@@ -7,3 +7,4 @@ Touch: tap = click, hold = right click, two fingers = scroll, pinch = zoom.
 Saved and exported charts appear in the Files app under On My iPhone > Canvas Editor. Opening a file makes a copy there.
 
 Not working yet: the on-screen keyboard, video export, the tempo finder.
+
