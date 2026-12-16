@@ -880,6 +880,6 @@ namespace MikuMikuWorld
 
 	bool Application::isEditorUpToDate() const
 	{
-		return editor->isUpToDate();
+		return !editor || editor->isUpToDate();
 	}
 }
